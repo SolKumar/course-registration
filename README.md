@@ -81,7 +81,7 @@ print(service.snapshot())
 | :--- | :--- |
 | `enrollment_service.py` | In-memory `EnrollmentService` implementation and public result/snapshot types |
 | `test_enrollment_service.py` | Automated `unittest` suite (24 test methods) covering capacity, duplicates, FIFO promotion, prerequisites, invalid/repeated drops, and state invariants |
-| `requirements-specification.md` | Behavioral requirements, business rules, precedence tables, NFRs, and assumptions |
-| `design-specification.md` | Technical design specification (service boundary, data/API design, invariants, promotion algorithm, tradeoffs) |
-| `limitations_and_followups.md` | Summary of known limitations and out-of-scope follow-up risks |
-| `AI_PROMPT_AND_USE_RECORD.md` | Record of AI prompts, review decisions, and verification evidence across development |
+| [`specification/requirements-specification.md`](specification/requirements-specification.md) | Behavioral requirements, business rules, precedence tables, NFRs, and assumptions |
+| [`specification/design-specification.md`](specification/design-specification.md) | Technical design specification (service boundary, data/API design, invariants, promotion algorithm, tradeoffs) |
+| [`docs/limitations_and_followups.md`](docs/limitations_and_followups.md) | Summary of known limitations and out-of-scope follow-up risks |
+| [`docs/ai_prompt_and_use_record.md`](docs/ai_prompt_and_use_record.md) | Record of AI prompts, review decisions, and verification evidence across development |
