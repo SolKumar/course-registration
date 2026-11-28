@@ -17,6 +17,8 @@
 | `8bd321f` | Construction · Step 3a (TDD Green) | Implemented `EnrollmentService` and passed all 24 tests |
 | `8096e06` | Construction · Step 3b (TDD Refactor) | Refactored `EnrollmentService` while keeping all 24 tests green |
 
+The Inception (`9b6ea7d`) and design (`1a0377a`) commits were created in sequence after drafting both specifications. The Prompt 8 fixes were applied to the drafts before either milestone was committed, so each milestone already includes the fixes for its specification.
+
 ## Prompt 1 — Inception: Open Requirements & Clarification Questions
 
 ### 1. Prompt Used
@@ -171,20 +173,20 @@ I also want to briefly touch on the Behaviour driven development but not go in d
 Updated `requirements-specification.md` with the NFR table (each entry paired with a verification method) and the three Given/When/Then multi-step scenarios linked to AC1, AC3, and AC4.
 
 ### 3. Was the Suggestion Accepted / Rejected / Edited
-* **Accepted & Refined Before Freeze:** Accepted the NFR and multi-step scenario additions, then refined `requirements-specification.md` before committing `9b6ea7d`:
+* **Accepted & Refined Before Freeze:** Accepted the NFR and multi-step scenario additions, then refined the draft of `requirements-specification.md`:
   * Reordered `enroll` precedence so `ALREADY_WAITLISTED` precedes `PREREQUISITE_NOT_MET` (making both duplicate checks symmetric and eliminating the awkward case of returning `PREREQUISITE_NOT_MET` while leaving a stale waitlist entry), and removed the superseded waitlisted-retry-as-`PREREQUISITE_NOT_MET` multi-step scenario so the frozen spec stayed consistent.
   * Trimmed the NFR table from 4 to 3 verifiable NFRs (`State integrity`, `Deterministic ordering`, `Testability and portability`), moving non-goals cleanly under `Scope`, and added the invariant *"a seat is open only when the waitlist is empty."*
   * Kept `unittest` (zero third-party dependencies) rather than introducing `pytest`.
 * **Rejected / Deferred:** Rejected pulling implementation-specific choices (`ValueError`, `pytest`) into the requirements spec and deferred capacity-exception and whitespace rules to the Design Spec. Kept production-heavy NFRs (concurrency locking, persistence/durability, structured logging/observability) out of scope, tracked under `Scope` non-goals and the limitations summary.
 
 ### 4. Files / Decisions Informed
-* Finalized and committed `requirements-specification.md` (commit `9b6ea7d`), closing Inception.
+* Updated the Inception draft of `requirements-specification.md`. The Inception milestone (`9b6ea7d`) captured these changes together with the later Prompt 8 wording fixes.
 
 ### 5. Gaps Identified by Me in the AI Response
 * None in the update itself; the post-draft tightening above was my own review pass to keep NFRs strictly verifiable and enroll precedence symmetric.
 
 ### 6. Verification of AI-Assisted Changes Done by Me
-* Verified every NFR maps to a concrete automated check, confirmed all multi-step scenarios align with Business Rules 1–4 and AC1–AC6, and committed the frozen Inception baseline at `9b6ea7d`.
+* Verified that every NFR maps to a concrete automated check and that all multi-step scenarios align with Business Rules 1–4 and AC1–AC6.
 
 ## Prompt 4 — Construction (Step 1): Technical Design Clarification Questions
 
@@ -297,13 +299,13 @@ Updated `design-specification.md` with a dedicated `Key assumptions and tradeoff
 * **Accepted:** Accepted both added sections as concise and proportionate.
 
 ### 4. Files / Decisions Informed
-* Completed `design-specification.md` (committed at `1a0377a`).
+* Added both sections to the draft of `design-specification.md`. The design milestone (`1a0377a`) captured these sections together with the later Prompt 8 test command clarification.
 
 ### 5. Gaps Identified by Me in the AI Response
 * None.
 
 ### 6. Verification of AI-Assisted Changes Done by Me
-* Verified all 6 required elements from the assessment brief are visibly present in `design-specification.md` with no code or tests generated yet; committed at `1a0377a`.
+* Verified that all six required elements from the assessment brief were present in `design-specification.md` before code and test drafting began.
 
 ## Prompt 7 — Construction (Step 1): Cross-Document Spec vs. Design Audit
 
@@ -357,7 +359,7 @@ Applied only the three targeted wording fixes to `requirements-specification.md`
 * None.
 
 ### 6. Verification of AI-Assisted Changes Done by Me
-* Inspected the diffs in both specification files to confirm only the three requested lines changed and zero code or test files were created.
+* Reviewed the draft edits before the milestone commits. Confirmed the two waitlist clarifications in the requirements and the exact test command in the design. These edits were limited to the two specification files.
 
 ## Prompt 9 — Construction (Step 2): TDD Red Phase — Contract Stub & Failing Tests
 
@@ -703,16 +705,33 @@ Perform an NFR scan of the entire codebase against the stated non-functional req
 ### 6. Verification of AI-Assisted Changes Done by Me
 * Cross-checked the NFR scan results against the 3 NFRs in `requirements-specification.md` and the Follow-up Risks section in `limitations_and_followups.md` (including `O(n)` waitlist scan, lack of performance/stress testing, concurrency, durability, authN/authZ, unbounded waitlist growth, and observability).
 
-## Prompt 19 — Operations - Validation of Code after uploading to Repository
+## Prompt 19 — Operations: Validate the Published Repository
+
 ### 1. Prompt Used
+
+```text
 Setup the following codebase and execute the test and the service.
 https://github.com/SolKumar/course-registration.git
-### 2. Relevant Response Excerpts
-Cloned and set up [course-registration](../course-registration) on main at commit f9edb4a.
-Ran python -m unittest discover -v with Python 3.13.3. All 24 tests passed.
-The project uses only the Python standard library, so setup required no dependency installation. The working tree is clean.
+```
 
-Ran the in-memory enrollment service successfully using the README example.
-- L-101 took the only seat. L-102 and L-103 joined the waitlist in that order.
-- After L-102 lost prerequisite eligibility, dropping L-101 removed L-102 from the waitlist and promoted L-103.
-- The final state had L-103 enrolled and an empty waitlist. All assertions passed.
+### 2. Relevant Response Excerpts
+
+* Cloned and set up `main` at commit `f9edb4a`. The project uses only the Python standard library, so no dependency installation was needed. The clone had a clean working tree. [course-registration on GitHub](https://github.com/SolKumar/course-registration)
+* Ran `python -m unittest discover -v` with Python 3.13.3. All 24 tests passed.
+* Ran the in-memory service using the README example. L-101 took the only seat, and L-102 and L-103 joined the waitlist in that order. After L-102 lost prerequisite eligibility, dropping L-101 removed L-102 from the waitlist and promoted L-103. The final state had L-103 enrolled and an empty waitlist. All assertions passed.
+
+### 3. Was the Suggestion Accepted / Rejected / Edited
+
+* **Accepted** the passing test run and README example as evidence that the published checkout could be set up and run using the documented steps. The run prompted no code changes.
+
+### 4. Files / Decisions Informed
+
+* Validated the setup instructions and usage example in `README.md` against `enrollment_service.py` and `test_enrollment_service.py`. Recorded the outcome in `docs/ai_prompt_and_use_record.md`.
+
+### 5. Gaps Identified by Me in the AI Response
+
+* The original response linked to the local checkout. This record links to the GitHub repository so readers can open it from GitHub.
+
+### 6. Verification of AI-Assisted Changes Done by Me
+
+* A follow-up local run on Python 3.13.3 reproduced the result. All 24 tests passed, and the README example ended with only L-103 enrolled and an empty waitlist. The implementation, tests, and README example matched those at `f9edb4a`.
