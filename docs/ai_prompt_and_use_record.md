@@ -702,3 +702,17 @@ Perform an NFR scan of the entire codebase against the stated non-functional req
 
 ### 6. Verification of AI-Assisted Changes Done by Me
 * Cross-checked the NFR scan results against the 3 NFRs in `requirements-specification.md` and the Follow-up Risks section in `limitations_and_followups.md` (including `O(n)` waitlist scan, lack of performance/stress testing, concurrency, durability, authN/authZ, unbounded waitlist growth, and observability).
+
+## Prompt 19 — Operations - Validation of Code after uploading to Repository
+### 1. Prompt Used
+Setup the following codebase and execute the test and the service.
+https://github.com/SolKumar/course-registration.git
+### 2. Relevant Response Excerpts
+Cloned and set up [course-registration](../course-registration) on main at commit f9edb4a.
+Ran python -m unittest discover -v with Python 3.13.3. All 24 tests passed.
+The project uses only the Python standard library, so setup required no dependency installation. The working tree is clean.
+
+Ran the in-memory enrollment service successfully using the README example.
+- L-101 took the only seat. L-102 and L-103 joined the waitlist in that order.
+- After L-102 lost prerequisite eligibility, dropping L-101 removed L-102 from the waitlist and promoted L-103.
+- The final state had L-103 enrolled and an empty waitlist. All assertions passed.
