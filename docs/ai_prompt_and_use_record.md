@@ -735,3 +735,34 @@ https://github.com/SolKumar/course-registration.git
 ### 6. Verification of AI-Assisted Changes Done by Me
 
 * A follow-up local run on Python 3.13.3 reproduced the result. All 24 tests passed, and the README example ended with only L-103 enrolled and an empty waitlist. The implementation, tests, and README example matched those at `f9edb4a`.
+
+## Prompt 20 — Operations: Draft README, Prompt Record, and Limitations (late entry)
+
+> *Logged after the fact: this prompt was run when the docs were first drafted, before commits `4e6349b`–`f9edb4a`, and added to this record afterwards.*
+
+### 1. Prompt Used
+
+```text
+Create drafts for the following 3 based on our conversations in this chat:
+1. README.md that describes Brief setup and run instructions, including the commands used to execute the tests.
+2. An AI prompt and use record containing the prompts used, relevant response excerpts or summaries, how
+   suggestions were accepted, edited, or rejected, and the files or decisions they informed
+3. A concise summary of limitations or follow-up risks discovered within scope.
+Place the ai prompt use and limitations files under docs while README stays in the root.
+```
+
+### 2. Relevant Response Excerpts
+* Drafted `README.md` (setup, test commands, usage example), `docs/ai_prompt_and_use_record.md` (drafted from the chat history), and `docs/limitations_and_followups.md`.
+* The first draft of the record omitted two prompts from the chat history.
+
+### 3. Was the Suggestion Accepted / Rejected / Edited
+* **Edited:** I added context on individual decisions, supplied the two prompts the draft had skipped (the agent then added them), and added the verification I performed, which the agent could not know. The record was AI-drafted, then corrected by me.
+
+### 4. Files / Decisions Informed
+* `README.md`, `docs/ai_prompt_and_use_record.md`, `docs/limitations_and_followups.md`.
+
+### 5. Gaps Identified by Me in the AI Response
+* The agent did not know how I had validated its output, and it skipped two prompts.
+
+### 6. Verification of AI-Assisted Changes Done by Me
+* Read each of the 3 output files and added prompts it had forgotten
